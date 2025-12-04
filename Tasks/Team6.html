@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+         :root {
+            --main-color: lab(38.93% 33.84 -44.68);
+            --main-color-50: lab(70.93% 18.14 -31.01);
+            --secondary-color: #e66400;
+            --text-color: white;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'nunito', sans-serif;
+            background: #ffffff;
+            color: var(--main-color);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .navbar {
+            background: white;
+            color: var(--main-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            position: fixed;
+            /* Change from sticky to fixed */
+            top: 0;
+            width: 100%;
+            /* Add this line to set the width to 100% */
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+        
+        .profile-menu {
+            position: relative;
+        }
+        
+        .profile-icon {
+            font-size: 28px;
+            color: var(--main-color);
+            cursor: pointer;
+            margin-left: 15px;
+        }
+        
+        .dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            min-width: 180px;
+            z-index: 101;
+        }
+        
+        .dropdown a {
+            padding: 10px 15px;
+            color: var(--main-color);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #f0e0ff;
+        }
+        
+        .dropdown a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown a:hover {
+            background-color: var(--main-color-50);
+        }
+        
+        .nav-links .dropdown-container {
+            position: relative;
+        }
+        
+        .nav-links .dropdown-container .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            min-width: 180px;
+            z-index: 101;
+            padding: 5px 0;
+        }
+        
+        .nav-links .dropdown-container:hover .dropdown {
+            display: flex;
+        }
+        
+        .nav-links .dropdown-container .dropdown a {
+            padding: 10px 15px;
+            color: #be3af2;
+            font-weight: 500;
+            border-bottom: 1px solid #f0e0ff;
+            white-space: nowrap;
+        }
+        
+        .nav-links .dropdown-container .dropdown a:last-child {
+            border-bottom: none;
+        }
+        
+        .nav-links .dropdown-container .dropdown a:hover {
+            background-color: #f5eaff;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--main-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            position: relative;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--main-color);
+            text-decoration: none;
+        }
+        
+        .nav-links a:not(.no-underline)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            height: 2px;
+            width: 0;
+            background-color: var(--main-color);
+            transition: width 0.3s ease-in-out;
+        }
+        
+        .nav-links a:not(.no-underline):hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            background-color: transparent;
+        }
+        
+        .nav-actions {
+            display: none;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--main-color);
+        }
+        
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            background: #7025a5;
+            padding: 20px 30px;
+            width: 70%;
+            position: fixed;
+            top: 65px;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 99;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .mobile-menu.show {
+            display: flex;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu a {
+            color: #ffffff;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(126, 58, 242, 0.1);
+        }
+        
+        .mobile-menu a:hover {
+            color: #ffffff;
+            height: 40px;
+            background-color: #c5b1f1;
+            border-radius: 5px;
+            padding-top: 10px;
+            padding-left: 12px;
+        }
+        
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        .mobile-menu>a {
+            border-bottom: none;
+        }
+        
+        .mobile-profile-toggle {
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(126, 58, 242, 0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .mobile-profile-toggle i {
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-profile-toggle.active i {
+            transform: rotate(90deg);
+        }
+        
+        .mobile-profile-submenu {
+            display: none;
+            flex-direction: column;
+            padding-left: 20px;
+            background: var(--main-color-50);
+            border-radius: 5px;
+            margin-top: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            gap: 10px;
+            background-color: #fcf6fe;
+        }
+        
+        .mobile-profile-submenu a:hover {
+            color: var(--main-color);
+        }
+        
+        .mobile-profile-submenu a {
+            border-bottom: none;
+            padding: 5px 0;
+            color: var(--main-color);
+            font-weight: 500;
+        }
+        
+        .mobile-profile-submenu a:hover {
+            background-color: var(--main-color-50);
+            text-decoration: none;
+        }
+        
+        .mobile-menu .mobile-nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .mobile-menu .mobile-nav-buttons a {
+            padding: 10px 15px;
+            text-align: center;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            border-bottom: none;
+            background: linear-gradient(135deg, var(--main-color-50), var(--secondary-color));
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-actions {
+                display: none;
+            }
+            .profile-menu {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+                order: 2;
+            }
+            .logo-text {
+                order: 1;
+            }
+            .navbar {
+                justify-content: space-between;
+            }
+            .mobile-menu .mobile-nav-buttons {
+                display: none;
+            }
+            .mobile-learning-path-toggle {
+                color: var(--text-color);
+                font-weight: 600;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(126, 58, 242, 0.1);
+                cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .mobile-learning-path-toggle i {
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-learning-path-toggle.active i {
+                transform: rotate(90deg);
+            }
+            .mobile-learning-path-submenu {
+                display: none;
+                flex-direction: column;
+                padding-left: 20px;
+                background: rgba(240, 231, 255, 0.5);
+                border-radius: 5px;
+                margin-top: -10px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                gap: 10px;
+                background-color: #fcf6fe;
+            }
+            .mobile-learning-path-submenu a {
+                border-bottom: none;
+                padding: 5px 0;
+                color: var(--main-color);
+                font-weight: 500;
+            }
+            .mobile-learning-path-submenu a:hover {
+                background-color: var(--main-color-50);
+                text-decoration: none;
+            }
+        }
+        
+         :root {
+            --bg-start: #ECE9E6;
+            --bg-end: #FFFFFF;
+            --text-primary: #2C3E50;
+            --text-secondary: #7F8C8D;
+            --accent-color: #16A085;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --status-available: #2ECC71;
+            --status-busy: #E74C3C;
+        }
+        
+        root {
+            --main-color: lab(38.93% 33.84 -44.68);
+            --main-color-50: lab(70.93% 18.14 -31.01);
+            --secondary-color: #e66400;
+            --text-color: white;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px 40px;
+            cursor: pointer;
+            color: var(--main-color);
+            background-image: linear-gradient(to top left, lab(38.93% 33.84 -44.68), lab(70.93% 18.14 -31.01));
+        }
+        
+        h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-top: 25px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            max-width: 800px;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            color: rgb(72, 63, 63);
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+        }
+        
+        .controls input {
+            flex-grow: 1;
+            width: auto;
+            padding: 14px 20px;
+            font-size: 16px;
+            border: 1px solid #9f9b9b;
+            border-radius: 10px;
+            background: #f9f9f9;
+            color: var(--text-primary);
+            padding-right: 120px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .controls input:focus {
+            outline: none;
+            border-color: var(--main-color);
+            box-shadow: 0 0 0 2px rgba(22, 160, 133, 0.2);
+        }
+        
+        .controls input::placeholder {
+            color: #bdc3c7;
+        }
+        
+        .controls .search-select {
+            position: absolute;
+            right: 180px;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 8px 10px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--main-color);
+            color: white;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=UTF-8,<svg fill="%23FFFFFF" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 14px 14px;
+            padding-right: 30px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .add-profile-btn {
+            background-color: var(--main-color);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 6px var(--shadow);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        
+        .add-profile-btn:hover {
+            background-color: var(--main-color-50);
+            transform: translateY(-2px);
+        }
+        
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            padding: 40px 10px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 460px;
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+            overflow: hidden;
+            width: calc(25% - 24px);
+            backdrop-filter: blur(5px);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            margin: 0 auto 16px auto;
+            border: 3px solid var(--main-color);
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+        
+        .card h2 {
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        .role,
+        .location {
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        .info {
+            list-style: none;
+            padding: 0;
+            font-size: 15px;
+            margin: 16px 0 12px 0;
+            line-height: 26px;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 10px 0;
+        }
+        
+        .info li {
+            display: flex;
+            justify-content: space-between;
+            margin: 4px 0px;
+        }
+        
+        .info li span {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .label {
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .tag {
+            background-color: var(--main-color);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+        
+        .tag:hover {
+            background-color: var(--main-color-50);
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            min-height: 50px;
+        }
+        
+        .skills span {
+            background-color: #ecf0f1;
+            color: var(--text-primary);
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 16px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        
+        .skills span:hover {
+            background-color: #d4d8d9;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .status {
+            font-size: 13px;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status.available {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .status.busy {
+            background-color: var(--status-busy);
+            color: white;
+        }
+        
+        .connect-btn {
+            background-color: var(--main-color);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+        }
+        
+        .connect-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+            background-color: var(--main-color-50);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            font-size: 20px;
+            opacity: 0.8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            color: var(--text-secondary);
+        }
+        
+        .no-results i {
+            font-size: 60px;
+            color: #bdc3c7;
+        }
+        
+        .no-results img {
+            width: 100px;
+            height: 100px;
+            opacity: 0.7;
+            filter: grayscale(80%);
+        }
+        
+        .modal {
+            display: none;
+            /* Changed from flex to none */
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            color: #000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content h2 {
+            margin-bottom: 16px;
+            color: #222;
+        }
+        
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+        
+        .modal-content button {
+            padding: 10px 16px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        
+        .modal-content button:hover {
+            background-color: #1abc9c;
+            transform: translateY(-2px);
+        }
+        
+        .close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.2s ease;
+        }
+        
+        .close:hover {
+            color: #555;
+        }
+        
+        .chat-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .chat-box {
+            background-color: #fff;
+            width: 90%;
+            max-width: 500px;
+            height: 80%;
+            max-height: 700px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInUp 0.3s ease-out;
+        }
+        
+        .chat-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            background-color: #f7f7f7;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+        
+        .chat-header .profile-pic {
+            width: 40px;
+            height: 40px;
+            margin: 0;
+            border-width: 2px;
+        }
+        
+        .chat-header-name {
+            font-size: 18px;
+            font-weight: bold;
+            flex-grow: 1;
+            margin-left: 15px;
+        }
+        
+        .close-chat-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.2s ease;
+        }
+        
+        .close-chat-btn:hover {
+            color: #555;
+        }
+        
+        .chat-body {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            background-color: #f9f9f9;
+        }
+        
+        .message {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 75%;
+            word-wrap: break-word;
+        }
+        
+        .sent {
+            background-color: #16A085;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .received {
+            background-color: #E5E5EA;
+            color: #000;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px 20px;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 24px;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .chat-input button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 24px;
+            padding: 0 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        
+        .chat-input button:hover {
+            background-color: #1abc9c;
+            transform: scale(1.05);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .card {
+                width: calc(33.33% - 21.33px);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .card {
+                width: calc(50% - 16px);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 36px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .controls input {
+                width: 100%;
+                padding-right: 20px;
+            }
+            .controls .search-select,
+            .add-profile-btn {
+                position: relative;
+                width: 100%;
+                margin-top: 10px;
+                right: auto;
+                top: auto;
+                transform: none;
+                background-position: right 15px center;
+                padding-right: 40px;
+            }
+            .card {
+                width: 90%;
+                max-width: 360px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="logoimg"><img src="../Img/Brain Meets Circuitry Icon.png" width="50"></div>
+        <div class="logo-text">Tech Pulse</div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <div class="dropdown-container">
+                <a href="#" class="no-underline">Learning Path</a>
+                <div class="dropdown">
+                    <a href="#">Explore Courses</a>
+                    <a href="#">Knowledge Check</a>
+                </div>
+            </div>
+
+            <a href="#">Projects</a>
+            <a href="internships.html">Internships</a>
+            <a href="#">Team Connect</a>
+            <a href="#">Resume Builder</a>
+        </div>
+
+        <div class="profile-menu">
+            <i class="fas fa-user-circle profile-icon" onclick="toggleProfileMenu()"></i>
+            <div class="dropdown" id="profileDropdown">
+                <a href="#">To-Do Tracker</a>
+                <a href="#">Dashboard</a>
+                <a href="#">Reminders</a>
+                <a href="signup1.html">Sign Up</a>
+                <a href="login3.html">Log In</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#">Home</a>
+        <div class="mobile-learning-path-section">
+            <div class="mobile-learning-path-toggle" onclick="toggleMobileLearningPathSubmenu()">
+                Learning Path <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="mobile-learning-path-submenu">
+                <a href="#">Explore Courses</a>
+                <a href="#">Knowledge Check</a>
+            </div>
+        </div>
+        <a href="#">Projects</a>
+        <a href="internships.html">Internships</a>
+        <a href="#">Team Connect</a>
+        <a href="#">Resume Builder</a>
+
+        <div class="mobile-profile-section">
+            <div class="mobile-profile-toggle" onclick="toggleMobileProfileSubmenu()">
+                Profile <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="mobile-profile-submenu">
+                <a href="#">To-Do Tracker</a>
+                <a href="#">Dashboard</a>
+                <a href="#">Reminders</a>
+                <a href="signup1.html">Sign Up</a>
+                <a href="login3.html">Log In</a>
+                <a href="#">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <h1>Team Connect</h1>
+    <p class="subtitle">Find the perfect teammates for your next hackathon or project.</p>
+    <div class="controls">
+        <input type="text" id="main-search-input" placeholder="Search by name, role, skills, or location..." />
+        <select class="search-select" id="filter-dropdown">
+            <option value="">All Categories</option>
+            <option value="Frontend Development">Frontend Development</option>
+            <option value="Backend Development">Backend Development</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="AI/ML Engineering">AI/ML Engineering</option>
+            <option value="Data Science">Data Science</option>
+            <option value="DevOps">DevOps</option>
+            <option value="Mobile Development">Mobile Development</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Blockchain Development">Blockchain Development</option>
+            <option value="Game Development">Game Development</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="QA & Testing">QA & Testing</option>
+        </select>
+        <button class="add-profile-btn" onclick="document.getElementById('addProfileModal').style.display='flex'">
+            <i class="fas fa-plus"></i> Add Your Profile
+        </button>
+    </div>
+    <div class="cards-container" id="cards-container"></div>
+    <div id="addProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('addProfileModal').style.display='none'">&times;</span>
+            <h2>Add New Profile</h2>
+            <input type="text" id="newName" placeholder="Name" />
+            <input type="text" id="newRole" placeholder="Role" />
+            <input type="text" id="newLocation" placeholder="Location" />
+            <input type="text" id="newSkills" placeholder="Skills (comma separated)" />
+            <input type="text" id="newLooking" placeholder="Looking For" />
+            <input type="text" id="newProfilePic" placeholder="Profile Picture URL" />
+            <button onclick="addNewProfile()">Add</button>
+        </div>
+    </div>
+
+    <div id="chatModal" class="chat-modal">
+        <div class="chat-box">
+            <div class="chat-header">
+                <div id="chatHeaderAvatar" class="profile-pic"></div>
+                <div class="chat-header-name" id="chatHeaderName"></div>
+                <button class="close-chat-btn" onclick="closeChatModal()">&times;</button>
+            </div>
+            <div class="chat-body" id="chatBody">
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="chatMessageInput" placeholder="Type a message..." spellcheck="false">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const hamburgerIcon = document.getElementById('hamburger').querySelector('i');
+
+            mobileMenu.classList.toggle('show');
+
+            if (mobileMenu.classList.contains('show')) {
+                hamburgerIcon.classList.remove('fa-bars');
+                hamburgerIcon.classList.add('fa-times');
+            } else {
+                hamburgerIcon.classList.remove('fa-times');
+                hamburgerIcon.classList.add('fa-bars');
+            }
+        }
+
+        // Function for the desktop profile dropdown
+        function toggleProfileMenu() {
+            const dropdown = document.getElementById('profileDropdown');
+            if (window.innerWidth > 768) {
+                dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+            }
+        }
+
+        // Function for the mobile profile submenu
+        function toggleMobileProfileSubmenu() {
+            const submenu = document.querySelector('.mobile-profile-submenu');
+            const toggleButton = document.querySelector('.mobile-profile-toggle');
+
+            if (submenu.style.display === 'flex') {
+                submenu.style.display = 'none';
+                toggleButton.classList.remove('active');
+            } else {
+                submenu.style.display = 'flex';
+                toggleButton.classList.add('active');
+            }
+        }
+
+        // New function for the mobile Learning Path submenu
+        function toggleMobileLearningPathSubmenu() {
+            const submenu = document.querySelector('.mobile-learning-path-submenu');
+            const toggleButton = document.querySelector('.mobile-learning-path-toggle');
+
+            if (submenu.style.display === 'flex') {
+                submenu.style.display = 'none';
+                toggleButton.classList.remove('active');
+            } else {
+                submenu.style.display = 'flex';
+                toggleButton.classList.add('active');
+            }
+        }
+
+        window.addEventListener('click', function(e) {
+            // Close desktop profile dropdown on outside click
+            const profileIcon = document.querySelector('.profile-icon');
+            const dropdown = document.getElementById('profileDropdown');
+            if (window.innerWidth > 768 && !profileIcon.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+
+            // Close mobile profile submenu if click is outside
+            const mobileProfileSection = document.querySelector('.mobile-profile-section');
+            const mobileProfileSubmenu = document.querySelector('.mobile-profile-submenu');
+            if (window.innerWidth <= 768 && mobileProfileSubmenu.style.display === 'flex' && !mobileProfileSection.contains(e.target) && !e.target.closest('.mobile-menu')) {
+                mobileProfileSubmenu.style.display = 'none';
+                document.querySelector('.mobile-profile-toggle').classList.remove('active');
+            }
+
+            // Close mobile learning path submenu if click is outside
+            const mobileLearningPathSection = document.querySelector('.mobile-learning-path-section');
+            const mobileLearningPathSubmenu = document.querySelector('.mobile-learning-path-submenu');
+            if (window.innerWidth <= 768 && mobileLearningPathSubmenu.style.display === 'flex' && !mobileLearningPathSection.contains(e.target) && !e.target.closest('.mobile-menu')) {
+                mobileLearningPathSubmenu.style.display = 'none';
+                document.querySelector('.mobile-learning-path-toggle').classList.remove('active');
+            }
+        });
+
+        // Close mobile submenus when mobile menu itself is closed
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenu.addEventListener('transitionend', () => {
+            if (!mobileMenu.classList.contains('show')) {
+                const profileSubmenu = document.querySelector('.mobile-profile-submenu');
+                const profileToggleButton = document.querySelector('.mobile-profile-toggle');
+                if (profileSubmenu) {
+                    profileSubmenu.style.display = 'none';
+                }
+                if (profileToggleButton) {
+                    profileToggleButton.classList.remove('active');
+                }
+
+                const learningPathSubmenu = document.querySelector('.mobile-learning-path-submenu');
+                const learningPathToggleButton = document.querySelector('.mobile-learning-path-toggle');
+                if (learningPathSubmenu) {
+                    learningPathSubmenu.style.display = 'none';
+                }
+                if (learningPathToggleButton) {
+                    learningPathToggleButton.classList.remove('active');
+                }
+            }
+        });
+
+        const teamMembers = [{
+            name: "Saraswathi",
+            role: "Data Science",
+            location: "Amaravathi, India",
+            experience: "3 years",
+            projects: "12",
+            hackathons: "5",
+            lookingFor: "AI/ML Hackathon",
+            skills: ["React", "Node.js", "Python", "MongoDB"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/VvZfVB6f/saraswathi.jpg"
+        }, {
+            name: "Dedeepya",
+            role: "Backend Development",
+            location: "Tirupathi, India",
+            experience: "4 years",
+            projects: "8",
+            hackathons: "7",
+            lookingFor: "Mobile App Competition",
+            skills: ["React Native", "Flutter", "iOS", "Android"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/QxDJ8Q04/dedeepya.jpg"
+        }, {
+            name: "Mahendra",
+            role: "UI/UX Design",
+            location: "Bhimavaram, India",
+            experience: "2 years",
+            projects: "15",
+            hackathons: "3",
+            lookingFor: "Design Challenge",
+            skills: ["Figma", "Adobe XD", "Prototyping", "User Research"],
+            status: "busy",
+            profilePic: "https://i.postimg.cc/s2Pw9T6h/Screenshot-2025-07-29-195012.png"
+        }, {
+            name: "Poojitha",
+            role: "AI/ML Engineering",
+            location: "Samarlakota, India",
+            experience: "5 years",
+            projects: "8",
+            hackathons: "3",
+            lookingFor: "Indie Game Project",
+            skills: ["Unity", "C#", "Unreal Engine", "Blender", "Game Design"],
+            status: "busy",
+            profilePic: "https://i.postimg.cc/HL5Q1zfk/poojitha1.jpg"
+        }, {
+            name: "Niharika",
+            role: "Frontend Development",
+            location: "Rajahmundry, India",
+            experience: "3 years",
+            projects: "12",
+            hackathons: "5",
+            lookingFor: "AI/ML Hackathon",
+            skills: ["React", "Node.js", "Python", "MongoDB"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/3x1ZkkdX/Screenshot-2025-07-29-195534.png"
+        }, {
+            name: "Shiva Kumar",
+            role: "DevOps",
+            location: "Rajahmundry, India",
+            experience: "4 years",
+            projects: "8",
+            hackathons: "7",
+            lookingFor: "Responsive Web Design",
+            skills: ["Vue.js", "JavaScript", "HTML", "CSS", "TypeScript"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/4NTRXSDD/shiva.jpg"
+        }, {
+            name: "Sai Divya",
+            role: "Cloud Computing",
+            location: "Peddapuram, India",
+            experience: "2 years",
+            projects: "15",
+            hackathons: "3",
+            lookingFor: "Design Challenge",
+            skills: ["Figma", "Adobe XD", "Prototyping", "User Research"],
+            status: "busy",
+            profilePic: "https://i.postimg.cc/Hx4jByXn/divya.jpg"
+        }, {
+            name: "Ajay Kumar",
+            role: "Cybersecurity",
+            location: "Amalapuram, India",
+            experience: "5 years",
+            projects: "10",
+            hackathons: "6",
+            lookingFor: "API Development Project",
+            skills: ["Java", "Spring Boot", "SQL", "AWS", "Microservices"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/t42ZHPMx/ajay.png"
+        }, {
+            name: "Prasanna",
+            role: "Blockchain Development",
+            location: "Korukonda, India",
+            experience: "3 years",
+            projects: "7",
+            hackathons: "4",
+            lookingFor: "Machine Learning Research",
+            skills: ["Python", "Pandas", "Scikit-learn", "TensorFlow", "R"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/gc7qR9z7/Screenshot-2025-07-29-195102.png"
+        }, {
+            name: "Tanuja sri",
+            role: "Game Development",
+            location: "Kakinada, India",
+            experience: "2 years",
+            projects: "10",
+            hackathons: "5",
+            lookingFor: "Responsive Web Design",
+            skills: ["Vue.js", "JavaScript", "HTML", "CSS", "TypeScript"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/k5kqKXH4/tanuja.jpg"
+        }, {
+            name: "Karthik",
+            role: "Mobile Development",
+            location: "Bangalore, India",
+            experience: "4 years",
+            projects: "6",
+            hackathons: "3",
+            lookingFor: "Security Audit Project",
+            skills: ["Penetration Testing", "Network Security", "Risk Assessment", "Compliance", "Incident Response"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/s2Pw9T6h/Screenshot-2025-07-29-195012.png"
+        }, {
+            name: "Navya Sri",
+            role: "QA & Testing",
+            location: "vizag, India",
+            experience: "3 years",
+            projects: "4",
+            hackathons: "2",
+            lookingFor: "Decentralized App (dApp)",
+            skills: ["Solidity", "Ethereum", "Web3.js", "Smart Contracts", "Truffle"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/QxDJ8Q04/dedeepya.jpg"
+        }, {
+            name: "Aditya Subhash",
+            role: "Frontend Development",
+            location: "Anakapalli, India",
+            experience: "7 years",
+            projects: "11",
+            hackathons: "4",
+            lookingFor: "Large Scale Cloud Migration",
+            skills: ["AWS", "GCP", "Azure", "Cloud Computing", "Solution Design"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/4NTRXSDD/shiva.jpg"
+        }, {
+            name: "Mounika",
+            role: "Backend Development",
+            location: "Surampalem, India",
+            experience: "3 years",
+            projects: "9",
+            hackathons: "1",
+            lookingFor: "Automated Testing Framework",
+            skills: ["Selenium", "JIRA", "Test Automation", "Manual Testing"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/jSp5TXhC/Mounika.jpg"
+        }, {
+            name: "Anu Sri",
+            role: "UI/UX Design",
+            location: "Karnataka, India",
+            experience: "4 years",
+            projects: "6",
+            hackathons: "5",
+            lookingFor: "Deep Learning Application",
+            skills: ["PyTorch", "NLP", "Computer Vision", "Machine Learning"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/QxDJ8Q04/dedeepya.jpg"
+        }, {
+            name: "Arjun Kumar",
+            role: "AI/ML Engineering",
+            location: "Hyderabad, India",
+            experience: "5 years",
+            projects: "7",
+            hackathons: "2",
+            lookingFor: "IoT Device Integration",
+            skills: ["C++", "RTOS", "Firmware", "Hardware Interfacing"],
+            status: "busy",
+            profilePic: "https://i.postimg.cc/t42ZHPMx/ajay.png"
+        }, {
+            name: "Tulasi",
+            role: "Data Science",
+            location: "Kakinada, India",
+            experience: "3 years",
+            projects: "10",
+            hackathons: "0",
+            lookingFor: "Documentation Project",
+            skills: ["Markdown", "API Documentation", "User Guides", "Confluence"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/G22hJ5L7/tulasi.png"
+        }, {
+            name: "Keerthana",
+            role: "DevOps",
+            location: "Gokavaram, India",
+            experience: "6 years",
+            projects: "13",
+            hackathons: "3",
+            lookingFor: "Product Launch Team",
+            skills: ["Agile", "Scrum", "Market Research", "Roadmapping"],
+            status: "busy",
+            profilePic: "https://i.postimg.cc/VvZfVB6f/saraswathi.jpg"
+        }, {
+            name: "Sravani",
+            role: "Mobile Development",
+            location: "Tuni, India",
+            experience: "3 years",
+            projects: "10",
+            hackathons: "0",
+            lookingFor: "Documentation Project",
+            skills: ["Markdown", "API Documentation", "User Guides", "Confluence"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/Hx4jByXn/divya.jpg"
+        }, {
+            name: "Naveen",
+            role: "Cybersecurity",
+            location: "Rajanagaram, India",
+            experience: "3 years",
+            projects: "10",
+            hackathons: "0",
+            lookingFor: "Documentation Project",
+            skills: ["Markdown", "API Documentation", "User Guides", "Confluence"],
+            status: "available",
+            profilePic: "https://i.postimg.cc/s2Pw9T6h/Screenshot-2025-07-29-195012.png"
+        }, ];
+
+        function renderCards(members) {
+            const container = document.getElementById("cards-container");
+            if (members.length === 0) {
+                container.innerHTML = `
+                <div class="no-results">
+                    <i class="fas fa-search-minus"></i>
+                    <p>No profiles match your search.</p>
+                </div>`;
+                return;
+            }
+            container.innerHTML = members.map(member => {
+                const skills = member.skills.map(skill => `<span>${skill}</span>`).join("");
+                const statusClass = member.status === 'available' ? 'available' : 'busy';
+                const statusText = member.status === 'available' ? 'Available' : 'Busy';
+                const getProfileInitials = (name) => {
+                    const nameParts = name.split(' ');
+                    if (nameParts.length > 1) {
+                        return (nameParts[0][0] + nameParts[1][0]).toUpperCase();
+                    } else {
+                        return nameParts[0][0].toUpperCase();
+                    }
+                };
+                const profilePicHtml = member.profilePic ?
+                    `<div class="profile-pic" style="background-image:url('${member.profilePic}')"></div>` :
+                    `<div class="profile-pic">${getProfileInitials(member.name)}</div>`;
+                return `
+                <div class="card">
+                    ${profilePicHtml}
+                    <h2>${member.name}</h2>
+                    <p class="role">&#128104;&#8205;&#128187; ${member.role}</p>
+                    <p class="location">&#128205; ${member.location}</p>
+                    <ul class="info">
+                        <li>Experience : <span>${member.experience || '—'}</span></li>
+                        <li>Projects : <span>${member.projects || '—'}</span></li>
+                        <li>Hackathons : <span>${member.hackathons || '—'}</span></li>
+                    </ul>
+                    <p class="label">Looking for:</p>
+                    <div class="tag">${member.lookingFor}</div>
+                    <p class="label">Skills:</p>
+                    <div class="skills">${skills}</div>
+                    <div class="footer">
+                        <span class="status ${statusClass}">${statusText}</span>
+                        <button class="connect-btn" onclick="openChatModal('${member.name}', '${member.profilePic}')">💬 Connect</button>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function filterAndSearch() {
+            const searchTerm = document.getElementById("main-search-input").value.toLowerCase();
+            const selectedCategory = document.getElementById("filter-dropdown").value;
+            const filteredMembers = teamMembers.filter(member => {
+                const matchesSearch = member.name.toLowerCase().includes(searchTerm) ||
+                    member.role.toLowerCase().includes(searchTerm) ||
+                    member.location.toLowerCase().includes(searchTerm) ||
+                    member.skills.some(skill => skill.toLowerCase().includes(searchTerm));
+                const matchesCategory = selectedCategory === "" || member.role === selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+            renderCards(filteredMembers);
+        }
+
+        function addNewProfile() {
+            const name = document.getElementById("newName").value;
+            const role = document.getElementById("newRole").value;
+            const location = document.getElementById("newLocation").value;
+            const lookingFor = document.getElementById("newLooking").value;
+            const profilePic = document.getElementById("newProfilePic").value || '';
+            const skills = document.getElementById("newSkills").value.split(',').map(s => s.trim());
+            if (name && role && location && lookingFor && skills.length > 0) {
+                const newProfile = {
+                    name,
+                    role,
+                    location,
+                    lookingFor,
+                    profilePic,
+                    skills,
+                    experience: "1 year",
+                    projects: "0",
+                    hackathons: "0",
+                    status: "available"
+                };
+                teamMembers.unshift(newProfile);
+                renderCards(teamMembers);
+                document.getElementById('addProfileModal').style.display = 'none';
+                document.getElementById('newName').value = '';
+                document.getElementById('newRole').value = '';
+                document.getElementById('newLocation').value = '';
+                document.getElementById('newLooking').value = '';
+                document.getElementById('newSkills').value = '';
+                document.getElementById('newProfilePic').value = '';
+            } else {
+                alert("Please fill in all fields to add a new profile.");
+            }
+        }
+
+        function getProfileInitials(name) {
+            const nameParts = name.split(' ');
+            if (nameParts.length > 1) {
+                return (nameParts[0][0] + nameParts[1][0]).toUpperCase();
+            } else {
+                return nameParts[0][0].toUpperCase();
+            }
+        }
+
+        function openChatModal(name, profilePic) {
+            const chatModal = document.getElementById('chatModal');
+            const chatHeaderName = document.getElementById('chatHeaderName');
+            const chatHeaderAvatar = document.getElementById('chatHeaderAvatar');
+            const chatBody = document.getElementById('chatBody');
+            const chatMessageInput = document.getElementById('chatMessageInput');
+
+            chatHeaderName.textContent = name;
+            chatBody.innerHTML = ''; // Clear previous chat messages
+
+            if (profilePic && profilePic.trim() !== '') {
+                chatHeaderAvatar.style.backgroundImage = `url('${profilePic}')`;
+                chatHeaderAvatar.textContent = '';
+            } else {
+                chatHeaderAvatar.style.backgroundImage = 'none';
+                chatHeaderAvatar.textContent = getProfileInitials(name);
+            }
+
+            chatMessageInput.value = `Hey ${name}!`; // Pre-fill the input field
+            chatModal.style.display = 'flex';
+            chatMessageInput.focus(); // Focus the input field
+        }
+
+        function closeChatModal() {
+            document.getElementById('chatModal').style.display = 'none';
+        }
+
+        function sendMessage() {
+            const chatMessageInput = document.getElementById('chatMessageInput');
+            const messageText = chatMessageInput.value.trim();
+
+            if (messageText !== '') {
+                const chatBody = document.getElementById('chatBody');
+                const newMessage = document.createElement('div');
+                newMessage.classList.add('message', 'sent');
+                newMessage.textContent = messageText;
+                chatBody.appendChild(newMessage);
+                chatMessageInput.value = '';
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        window.onclick = function(event) {
+            const addProfileModal = document.getElementById('addProfileModal');
+            const chatModal = document.getElementById('chatModal');
+            if (event.target == addProfileModal) {
+                addProfileModal.style.display = "none";
+            }
+            if (event.target == chatModal) {
+                chatModal.style.display = "none";
+            }
+        }
+
+        document.getElementById("chatMessageInput").addEventListener("keypress", function(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        document.getElementById("main-search-input").addEventListener("input", filterAndSearch);
+        document.getElementById("filter-dropdown").addEventListener("change", filterAndSearch);
+        renderCards(teamMembers);
+    </script>
+</body>
+
+</html>

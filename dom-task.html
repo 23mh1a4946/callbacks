@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>Dom</title>
+    </head>
+
+    <body>
+        <button class = "top" onclick = "fun()">Top</button>
+        <button class = "bottom" onclick = "fun()">Bottom</button>
+        <button class = "left" onclick = "fun()">Left</button>
+        <button class = "right" onclick = "fun()">Right</button>
+
+
+        <script>
+            function fun() {
+                document.getElementsByClassName("top")[0].style = "position:realtive; top:10px";
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,82 @@
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        .card-parent {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .card {
+            height: 400px;
+            width: 320px;
+            border: 2px solid black;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+        }
+        
+        .image-section {
+            height: 80%;
+            width: 90%;
+        }
+        
+        img {
+            height: 100%;
+            width: 100%;
+        }
+        
+        .info-section {
+            width: 320px;
+            height: calc(100% - 80%);
+            font-size: 20px;
+            text-align: center;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card-parent" id="card-parent"></div>
+
+    <script>
+        const Mycards = [{
+            "image": "./shirts.webp",
+            "Price": "800/-",
+            "Brand": "Puma"
+        }, {
+            "image": "./shirts.webp",
+            "Price": "1200/-",
+            "Brand": "US Polo"
+        }, {
+            "image": "./shirts.webp",
+            "Price": "1500/-",
+            "Brand": "Twills"
+        }, {
+            "image": "./shirts.webp",
+            "Price": "2000/-",
+            "Brand": "Rare Rabbit"
+        }]
+
+        const cardParent = document.getElementById("card-parent")
+
+        cardParent.innerHTML = Mycards.map(ele => `
+            <div class="card">
+            <div class="image-section">
+                <img src = "${ele.image}" />
+             </div>
+                <div class="info-section">
+                    <div class="Price">Price : ${ele.Price}</div>
+                    <div class="Brand">Brand : ${ele.Brand}</div>
+                </div>
+            </div>
+            `).join('');
+    </script>
+</body>
+
+</html>

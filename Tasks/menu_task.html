@@ -1,0 +1,72 @@
+<html>
+    <head>
+        <title>Menu task</title>
+        <style>
+            body{
+                font-family: sans-serif;
+                background-color: rgb(246, 239, 239)
+            }
+            .mobile-options{
+                position: absolute;
+                top: 0px;
+                left: 0px;
+                width: 200px;
+                height: 100svh;
+                background-color: rgb(16, 96, 134);
+                padding: 10px;
+                display:flex;
+                flex-direction: column;
+                line-height: 2;
+                transition: left 0.5s ease-out;
+                cursor: pointer;  
+                
+            }
+            .mobile-options div{
+                width: 100%;               
+                color: white;
+                font-size: 24px;
+                border-bottom: 1px solid white;  
+                border-radius: 10px;  
+                   
+                
+            }
+            .mobile-options div:hover{
+                background-color: rgb(224, 232, 241);
+                color: black;
+            }
+            .mobile-options span{
+                color: white;
+                font-size: 45px;
+                text-align: end;
+            }
+            .menuoption{
+                color: black;
+                font-size: 45px;
+            }
+            
+            
+
+            
+        </style>
+    </head>
+    <body>
+        <div class="menuoption" onclick="openMobileMenu()">&equiv;</div>
+        <div class="mobile-options">
+            <span onclick="closeMobileMenu()">&times;</span>           
+            <div>Home</div>
+            <div>About</div>
+            <div>Contact</div>
+            <div>Pricing</div>
+            <div>Services</div>
+
+        </div>
+        <script>
+            function closeMobileMenu(){
+                document.getElementsByClassName("mobile-options")[0].style.left = "-250px";
+            }
+            function openMobileMenu(){
+                document.getElementsByClassName("mobile-options")[0].style.left = "0px";
+            }
+        </script>
+    </body>
+</html>

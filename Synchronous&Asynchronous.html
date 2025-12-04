@@ -1,0 +1,42 @@
+<html>
+
+<head>
+</head>
+
+<body>
+    <div id="title">JavaScript</div>
+    <script>
+        // // Synchronous 
+        // // console.log(1); 
+        // // console.log(2); 
+        // // console.log(3); 
+        // // console.log(4); 
+        // // // Asynchronous 
+        // // console.log(1);
+        //  // console.log(2); 
+        // // // Callback Function
+        //  // const timer = setTimeout(() => { 
+        // // console.log(3) // }, 3000) 
+        // // clearTimeout(timer)
+        // console.log(4);
+        //  // console.log(5); 
+        // // const time = setInterval(() => { 
+        // // console.log(6) // }, 1000) 
+        // // clearInterval(time)
+
+        const Animator = setInterval(sampleAnimation, 1000)
+        let a = 0;
+
+        function sampleAnimation() {
+            a = a + 1
+            if (a == 7) {
+                clearInterval(Animator)
+            } else {
+                const textAnimation = document.getElementById("title")
+                textAnimation.style.fontSize = a + "rem"
+            }
+        }
+    </script>
+</body>
+
+</html>

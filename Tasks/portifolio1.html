@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Responsive Portfolio</title>
+    <style>
+        :root {
+            --main-color: lab(38.93% 33.84 -44.68);
+            --main-color-50: lab(70.93% 18.14 -31.01);
+            --secondary-color: #e66400;
+            --text-color: white;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--main-color);
+            background: #fafafa;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--main-color);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Header */
+        header {
+            background: white;
+            color: var(--main-color);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 20px;
+        }
+
+        nav {
+            display: flex;
+        }
+
+        nav a {
+            margin-left: 20px;
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hamburger */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle div {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            margin: 4px 0;
+        }
+
+        /* Mobile Menu */
+        @media(max-width:768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: var(--main-color);
+                width: 200px;
+                padding: 15px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                margin: 10px 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: var(--main-color);
+        }
+
+        section p {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--main-color-50);
+            color: #222;
+        }
+
+        .hero img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* Projects */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--main-color);
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Contact */
+        #contact p {
+            margin: 8px 0;
+        }
+
+        #contact a {
+            color: var(--main-color);
+            font-weight: bold;
+        }
+
+        #contact a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: var(--main-color);
+            color: var(--text-color);
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <h1>My Portfolio</h1>
+        <div class="menu-toggle" id="menu-toggle">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="navbar">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <img src="./poojitha1.jpg" alt="Profile Picture">
+        <h2>P.Pujitha Devi</h2>
+        <p>Web Developer | Designer | Coder</p>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>Hello! I'm a web developer passionate about building clean and simple websites using HTML, CSS, and JavaScript.</p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects">
+            <div class="card">
+                <h3>Project One</h3>
+                <p>To create a simple system that allows students to check, in real time, which faculty members are currently available in their department’s staff room.</p>
+            </div>
+            <div class="card">
+                <h3>Project Two</h3>
+                <p>We built a Tech Pulse platform to help students explore the right opportunities in tech from internships and learning paths to resources that guide them toward their career goals. 💻</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:poojithapendyala120@gmail.com">poojithapendyala120@gmail.com</a></p>
+        <p>Phone: <a href="tel:+917396035455">+91 7396035455</a></p>
+        <p>
+            <a href="https://linkedin.com/in/your-linkedin" target="_blank">LinkedIn</a> |
+            <a href="https://github.com/your-github" target="_blank">GitHub</a>
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Pujitha | All Rights Reserved
+    </footer>
+
+    <!-- JS for Menu -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navbar = document.getElementById('navbar');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <script>
+            // bracket representation
+            var d = {}
+                d["99"] = "String";
+                d["Thub"] = "27";
+            console.log(d);
+
+            // dot representation
+            var d = {}
+                d.key99 = "string";
+                d.Thub = "27";
+            console.log(d);
+
+            // deleting
+            var d = {}
+                d["99"] = "String";
+                d["Thub"] = "27";
+                delete d[99];
+            console.log(d);
+
+            // only keys
+            var d = {}
+                d["99"] = "String";
+                d["Thub"] = "27";
+            console.log(Object.keys(d));
+
+            // only values
+            var d = {}
+                d["99"] = "String";
+                d["Thub"] = "27";
+            console.log(Object.values(d));
+
+            // both keys and values
+            var d = {}
+                d["99"] = "String";
+                d["Thub"] = "27";
+            console.log(Object.entries(d));
+
+            var d = {}
+            d["100"] = "String";
+            d["thub"] = "27";
+            d.map(d => {
+                console.log("key:", key, "value:", value);
+            });
+
+
+
+        </script>
+    </head>
+
+</html>

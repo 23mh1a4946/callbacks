@@ -1,0 +1,61 @@
+<html>
+    <head>
+        <script>
+            var x = [26,"thub",46,"pooji"]
+            console.log(x);
+          
+            // push:add to end
+            x.push(30);
+            console.log(x);
+
+            // pop:delete from end
+            x.pop();
+            console.log(x);
+
+            // shift:delete from first
+            x.shift();
+            console.log(x);
+
+            // unshift:add element at first
+            x.unshift(42);
+            console.log(x);
+
+            // splice:1st-index,2nd-how many elements to delete,3rd-what elements to add.
+            x.splice(1,2,2,8,6,4)
+            console.log(x);
+
+            // slice:copy the values between the given indexes.
+            result = x.slice(2,5);
+            console.log(result);
+
+            // length of array.
+            console.log(x.length);
+
+            // sorting
+            y = ["banana","apple","kiwi"]
+            y.sort();
+            console.log(y);
+
+            // filter
+            x = [10,20,30,40,50]
+            filter = x.filter(x=> x >20);
+            console.log(filter);
+
+            // include
+            x = [40,66,46,"pooji"]
+            console.log(x.includes("pooji"));
+
+            // Iteration
+            ele = [10,20,30]
+            double = ele.map(ele=>ele*2);
+            console.log(double);
+
+            // foreach
+            ele = [10,20,30,40]
+            ele.forEach(function(item,index){
+            console.log("index:",index,"value:",item);
+            });
+
+        </script>
+    </head>
+</html>
